@@ -223,9 +223,8 @@ real_import(object, perlmodule, coderef)
         SV * sv = newSV(1) ;
 
         (void)SvPOK_only(sv) ;
-        SV * res = filter_add(filter_call, sv) ;
-
-        if (!res) {
+        /* filter_add returns NULL when called after compilation (no PL_parser) */
+        if (!filter_add(filter_call, sv)) {
             SvREFCNT_dec(sv);
             XSRETURN_EMPTY;
         }
