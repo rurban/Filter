@@ -13,6 +13,9 @@
 #include "../Call/ppport.h"
 
 #include <fcntl.h>
+#ifdef I_SYS_WAIT
+#include <sys/wait.h>
+#endif
 
 /* Global Data */
  
