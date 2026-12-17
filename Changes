@@ -1,4 +1,4 @@
-1.67 unreleased
+1.67 2026-12-17 rurban
 ----
   * Exec: keep the write cursor as an offset in the buffer SV, not as a
     pointer in IoFMT_NAME, which perl free()d on interpreter destruction
