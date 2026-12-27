@@ -60,13 +60,38 @@ EOM
 writeFile($file, $fil1);
 
 my $a = `$Perl $Inc $file 2>&1` ;
-print "1..2\n" ;
+print "1..6\n" ;
 
 ok(1, ($? >> 8) == 0) ;
 chomp $a;
 ok(2, $a eq "before Foo
 after Foo
 filter Foo", "RT \#54452 " . $a);
+
+# A class name that starts with ARRAY or ends with HASH is still a class,
+# not a plain array or hash.
+my $test = 3;
+for my $class (qw(ARRAYFoo FooHASH)) {
+    writeFile("t/$class.pm", <<EOM);
+package $class;
+use Foo ();
+our \@ISA = ('Foo::Base');
+1;
+EOM
+    writeFile($file, <<EOM);
+use lib 't';
+use $class;
+print "this is filtered out\\n";
+EOM
+
+    $a = `$Perl $Inc $file 2>&1` ;
+    ok($test++, ($? >> 8) == 0) ;
+    chomp $a;
+    ok($test++, $a eq "before $class
+after $class
+filter $class", "class name $class " . $a);
+    unlink "t/$class.pm" or die "Cannot remove t/$class.pm: $!\n" ;
+}
 
 unlink $file or die "Cannot remove $file: $!\n" ;
 unlink "t/Foo.pm" or die "Cannot remove t/Foo.pm: $!\n" ;
