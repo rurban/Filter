@@ -52,7 +52,7 @@ sub filter_add($)
     my $coderef = (ref $obj eq 'CODE');
 
     # If the parameter isn't already a reference, make it one.
-    if (!$coderef and (!ref($obj) or ref($obj) =~ /^ARRAY|HASH$/)) {
+    if (!$coderef and (!ref($obj) or ref($obj) =~ /^(?:ARRAY|HASH)$/)) {
       $obj = bless (\$obj, (caller)[0]);
     }
 
